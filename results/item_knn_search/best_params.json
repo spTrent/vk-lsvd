@@ -1,0 +1,65 @@
+{
+  "selection_metric": "MAP@10_binary",
+  "best": {
+    "similarity": "cosine",
+    "weighting": "relevance_binary",
+    "n_neighbors": 200,
+    "exclude_dislikes": false,
+    "shrinkage": 0,
+    "normalize_scores": false,
+    "MAP@10_binary": 0.0670583046220744,
+    "NDCG@10_graded": 0.12518808123721895,
+    "Recall@10_binary": 0.0806783518021161,
+    "MAP@10_all": 0.09380217432966179
+  },
+  "best_all_interactions": {
+    "similarity": "cosine",
+    "weighting": "log_watchtime",
+    "n_neighbors": 200,
+    "exclude_dislikes": false,
+    "shrinkage": 0,
+    "normalize_scores": false,
+    "MAP@10_binary": 0.03938429905971293,
+    "NDCG@10_graded": 0.07900905234853592,
+    "Recall@10_binary": 0.049960052726876786,
+    "MAP@10_all": 0.12609113727153742
+  },
+  "best_by_similarity": {
+    "cosine": {
+      "similarity": "cosine",
+      "weighting": "relevance_binary",
+      "n_neighbors": 200,
+      "exclude_dislikes": false,
+      "shrinkage": 0,
+      "normalize_scores": false,
+      "MAP@10_binary": 0.0670583046220744,
+      "NDCG@10_graded": 0.12518808123721895,
+      "Recall@10_binary": 0.0806783518021161,
+      "MAP@10_all": 0.09380217432966179
+    },
+    "jaccard": {
+      "similarity": "jaccard",
+      "weighting": "relevance_binary",
+      "n_neighbors": 200,
+      "exclude_dislikes": false,
+      "shrinkage": 50,
+      "normalize_scores": false,
+      "MAP@10_binary": 0.05795958459446302,
+      "NDCG@10_graded": 0.10846880969260746,
+      "Recall@10_binary": 0.06786869320496551,
+      "MAP@10_all": 0.08019707769795649
+    },
+    "pearson": {
+      "similarity": "pearson",
+      "weighting": "positive",
+      "n_neighbors": 10,
+      "exclude_dislikes": true,
+      "shrinkage": 100,
+      "normalize_scores": false,
+      "MAP@10_binary": 0.03322563091083429,
+      "NDCG@10_graded": 0.06854991045298833,
+      "Recall@10_binary": 0.03868883312040726,
+      "MAP@10_all": 0.04894091669411192
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "selection_metric": "MAP@10_binary",
+  "split_seed": 42,
+  "best": {
+    "similarity": "jaccard",
+    "weighting": "relevance_binary",
+    "n_neighbors": 100,
+    "exclude_dislikes": false,
+    "shrinkage": 0,
+    "normalize_scores": false,
+    "MAP@10_binary": 0.06751430656660747,
+    "NDCG@10_graded": 0.12384362245539383,
+    "Recall@10_binary": 0.07856759907544644,
+    "MAP@10_all": 0.09056953817356984
+  },
+  "best_all_interactions": {
+    "similarity": "cosine",
+    "weighting": "combined",
+    "n_neighbors": 100,
+    "exclude_dislikes": false,
+    "shrinkage": 0,
+    "normalize_scores": false,
+    "MAP@10_binary": 0.05628953547994322,
+    "NDCG@10_graded": 0.10675490654329652,
+    "Recall@10_binary": 0.06404950090835126,
+    "MAP@10_all": 0.12745332615130897
+  },
+  "best_by_similarity": {
+    "cosine": {
+      "similarity": "cosine",
+      "weighting": "relevance_binary",
+      "n_neighbors": 100,
+      "exclude_dislikes": false,
+      "shrinkage": 0,
+      "normalize_scores": false,
+      "MAP@10_binary": 0.06731448817126545,
+      "NDCG@10_graded": 0.12351261459688062,
+      "Recall@10_binary": 0.07823355452573875,
+      "MAP@10_all": 0.09054923872412973
+    },
+    "jaccard": {
+      "similarity": "jaccard",
+      "weighting": "relevance_binary",
+      "n_neighbors": 100,
+      "exclude_dislikes": false,
+      "shrinkage": 0,
+      "normalize_scores": false,
+      "MAP@10_binary": 0.06751430656660747,
+      "NDCG@10_graded": 0.12384362245539383,
+      "Recall@10_binary": 0.07856759907544644,
+      "MAP@10_all": 0.09056953817356984
+    },
+    "pearson": {
+      "similarity": "pearson",
+      "weighting": "positive",
+      "n_neighbors": 200,
+      "exclude_dislikes": false,
+      "shrinkage": 100,
+      "normalize_scores": false,
+      "MAP@10_binary": 0.03946670058030066,
+      "NDCG@10_graded": 0.07551179158875432,
+      "Recall@10_binary": 0.04242807025592404,
+      "MAP@10_all": 0.05349689647280911
+    }
+  }
+}

@@ -1,0 +1,93 @@
+[project]
+name = "vk-recsys-collaborative"
+version = "0.1.0"
+description = "Персональные рекомендации коротких видео на данных VK-LSVD"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+]
+
+[tool.vk-recsys-collaborative.split]
+validation_fraction = 0.2
+random_seed = 42
+
+[tool.vk-recsys-collaborative.baselines]
+k = 10
+random_state = 42
+ap_normalization = "min_k"
+batch_size = 256
+like_rate_alphas = [0, 10, 50, 100, 500]
+segment_alphas = [0, 100, 1000]
+context_columns = ["place", "platform", "agent"]
+weightings = [
+    "binary",
+    "watchtime",
+    "log_watchtime",
+    "positive",
+    "combined",
+    "combined_without_dislikes",
+    "log_watchtime_without_dislikes",
+    "graded_relevance",
+    "relevance_binary",
+    "relevance_graded",
+]
+
+[tool.vk-recsys-collaborative.baselines.combined_coefficients]
+base = 1.0
+log_watchtime = 0.5
+like = 3.0
+share = 5.0
+bookmark = 5.0
+click_on_author = 1.0
+open_comments = 1.0
+
+[tool.vk-recsys-collaborative.baselines.graded_relevance_coefficients]
+above_mean_watchtime = 1
+like = 3
+bookmark = 5
+share = 5
+open_comments = 1
+click_on_author = 1
+dislike = -5
+
+[tool.vk-recsys-collaborative.interaction_matrices]
+histogram_bins = 40
+weightings = [
+    "binary",
+    "watchtime",
+    "log_watchtime",
+    "user_normalized_watchtime",
+    "item_normalized_watchtime",
+    "user_item_normalized_watchtime",
+    "positive",
+    "combined",
+    "relevance_binary",
+    "relevance_graded",
+]
+
+[tool.vk-recsys-collaborative.item_knn]
+k = 10
+batch_size = 256
+pearson_block_size = 256
+default_neighbors = 100
+similarities = ["cosine", "jaccard", "pearson"]
+neighbor_values = [10, 20, 50, 100, 200, 500]
+shrinkage_values = [0, 10, 50, 100]
+candidate_values = [10, 20, 50, 100, 200, 500]
+cache_size = 3
+tuning_directory = "item_knn_search"
+quality_fraction = 0.95
+
+[tool.vk-recsys-collaborative.user_knn]
+similarity_batch_size = 256
+cache_size = 3
+tuning_directory = "user_knn_search"
+overlap_values = [10, 50, 100]
